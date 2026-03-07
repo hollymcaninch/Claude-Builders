@@ -31,14 +31,25 @@
     }
 
     /* PAGE TRANSITIONS */
-    body {
+    body.page-ready {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    body.page-in {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+    body.page-fade-in {
       opacity: 0;
       transform: translateY(16px);
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
-    body.page-enter { opacity: 0; transform: translateY(16px); }
-    body.page-enter-active { opacity: 1; transform: translateY(0); }
-    body.page-exit { opacity: 0; transform: translateY(-12px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    body.page-exit { 
+      opacity: 0 !important; 
+      transform: translateY(-12px) !important; 
+      transition: opacity 0.3s ease, transform 0.3s ease !important; 
+    }
 
     /* NAV */
     nav {
@@ -923,8 +934,8 @@
 
   <script>
     function toggleMenu() {
-      const menu = document.getElementById('mobileMenu');
-      const btn = document.getElementById('hamburger');
+      var menu = document.getElementById('mobileMenu');
+      var btn = document.getElementById('hamburger');
       menu.classList.toggle('open');
       btn.classList.toggle('open');
       document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
@@ -935,26 +946,35 @@
       document.body.style.overflow = '';
     }
 
-    // Page transition — fade+slide in on load
-    document.addEventListener('DOMContentLoaded', () => {
-      document.body.classList.add('page-enter');
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          document.body.classList.add('page-enter-active');
+    // Page transition — always ensure page is visible
+    (function() {
+      var body = document.body;
+      if (window.innerWidth >= 768) {
+        body.classList.add('page-fade-in');
+        var fallback = setTimeout(function() { 
+          body.style.opacity = '1'; 
+          body.style.transform = 'none'; 
+        }, 600);
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            body.classList.remove('page-fade-in');
+            body.classList.add('page-ready');
+            clearTimeout(fallback);
+          });
         });
-      });
-    });
+      }
+    })();
 
-    // Fade+slide out on internal link clicks (desktop only)
-    document.addEventListener('click', (e) => {
+    // Fade out on internal link clicks — desktop only
+    document.addEventListener('click', function(e) {
       if (window.innerWidth < 768) return;
-      const link = e.target.closest('a');
+      var link = e.target.closest('a');
       if (!link) return;
-      const href = link.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('http') || link.target === '_blank') return;
+      var href = link.getAttribute('href');
+      if (!href || href === '#' || href.startsWith('#') || href.startsWith('http') || link.target === '_blank') return;
       e.preventDefault();
       document.body.classList.add('page-exit');
-      setTimeout(() => { window.location.href = href; }, 350);
+      setTimeout(function() { window.location.href = href; }, 320);
     });
   </script>
 </body>
