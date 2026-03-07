@@ -30,6 +30,16 @@
       overflow-x: hidden;
     }
 
+    /* PAGE TRANSITIONS */
+    body {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    body.page-enter { opacity: 0; transform: translateY(16px); }
+    body.page-enter-active { opacity: 1; transform: translateY(0); }
+    body.page-exit { opacity: 0; transform: translateY(-12px); transition: opacity 0.3s ease, transform 0.3s ease; }
+
     /* NAV */
     nav {
       position: fixed;
@@ -607,10 +617,70 @@
       letter-spacing: 0.05em;
     }
 
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+      z-index: 200;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 150;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .mobile-menu.open {
+      display: flex;
+      opacity: 1;
+    }
+    .mobile-menu a {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--coral); }
+    .mobile-menu .mobile-cta {
+      background: var(--coral);
+      color: var(--white) !important;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 1rem !important;
+    }
+
     /* RESPONSIVE */
     @media (max-width: 768px) {
       nav { padding: 16px 24px; }
       .nav-links { display: none; }
+      .hamburger { display: flex; }
       .page-hero, .story, .values, .for-you, .founder, .vision { padding-left: 24px; padding-right: 24px; }
       .story-inner { grid-template-columns: 1fr; gap: 40px; }
       .story-left { position: static; }
@@ -623,6 +693,13 @@
 </head>
 <body>
 
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html" onclick="closeMenu()">About</a>
+    <a href="index.html#faq" onclick="closeMenu()">FAQ</a>
+    <a href="https://lu.ma/claudebuilders" class="mobile-cta" target="_blank" rel="noopener">Find Us on Luma →</a>
+  </div>
+
   <!-- NAV -->
   <nav>
     <a href="index.html" class="nav-logo">Claude <span>Builders</span></a>
@@ -631,6 +708,9 @@
       <li><a href="index.html#faq">FAQ</a></li>
       <li><a href="https://lu.ma/claudebuilders" class="nav-cta">Find Us on Luma →</a></li>
     </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
   <!-- PAGE HERO -->
@@ -841,5 +921,41 @@
     </div>
   </footer>
 
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('hamburger');
+      menu.classList.toggle('open');
+      btn.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Page transition — fade+slide in on load
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.classList.add('page-enter');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.body.classList.add('page-enter-active');
+        });
+      });
+    });
+
+    // Fade+slide out on internal link clicks (desktop only)
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth < 768) return;
+      const link = e.target.closest('a');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('http') || link.target === '_blank') return;
+      e.preventDefault();
+      document.body.classList.add('page-exit');
+      setTimeout(() => { window.location.href = href; }, 350);
+    });
+  </script>
 </body>
 </html>
