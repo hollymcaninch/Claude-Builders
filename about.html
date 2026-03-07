@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Claude Builders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --coral: #E8652A;
+      --coral-light: #F28C5E;
+      --coral-pale: #FDE8DC;
+      --cream: #FDFAF6;
+      --ink: #1A1208;
+      --ink-soft: #4A3728;
+      --warm-gray: #C9B8AD;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: rgba(253, 250, 246, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 101, 42, 0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--coral); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--coral); }
+    .nav-links a.active { color: var(--coral); }
+
+    .nav-cta {
+      background: var(--coral) !important;
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--coral-light) !important;
+      transform: translateY(-1px);
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 160px 48px 80px;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at top right, rgba(232,101,42,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral-pale);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      width: fit-content;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .page-headline {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .page-headline .coral { color: var(--coral); }
+
+    .page-hero-inner {
+      max-width: 900px;
+    }
+      font-weight: 300;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      max-width: 620px;
+      margin-top: 28px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* STORY SECTION */
+    .story {
+      padding: 100px 48px;
+      background: var(--white);
+      border-top: 1px solid rgba(74,55,40,0.07);
+    }
+
+    .story-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 100px;
+      align-items: start;
+    }
+
+    .story-left {
+      position: sticky;
+      top: 120px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 16px;
+    }
+
+    .story-heading {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 2.2rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .story-right p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+    }
+
+    .story-right p:last-child { margin-bottom: 0; }
+
+    .story-right strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* VALUES */
+    .values {
+      padding: 100px 48px;
+      background: var(--ink);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .values::before {
+      content: '☕';
+      position: absolute;
+      font-size: 380px;
+      opacity: 0.025;
+      right: -60px; bottom: -60px;
+      pointer-events: none;
+    }
+
+    .values-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .values-header {
+      margin-bottom: 64px;
+    }
+
+    .values-headline {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-top: 12px;
+      max-width: 600px;
+    }
+
+    .values-headline .coral { color: var(--coral); }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .value-item {
+      padding: 44px 36px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.25s;
+    }
+
+    .value-item:hover { background: rgba(232,101,42,0.07); }
+
+    .value-number {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 900;
+      font-size: 3rem;
+      color: rgba(232,101,42,0.2);
+      line-height: 1;
+      margin-bottom: 20px;
+      letter-spacing: -0.04em;
+    }
+
+    .value-title {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .value-desc {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--warm-gray);
+    }
+
+    /* FOR YOU */
+    .for-you {
+      padding: 100px 48px;
+      background: var(--coral-pale);
+    }
+
+    .for-you-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .for-you-header {
+      margin-bottom: 60px;
+    }
+
+    .for-you-headline {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 12px;
+      max-width: 560px;
+    }
+
+    .personas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .persona {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      border: 1.5px solid rgba(232,101,42,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .persona:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(232,101,42,0.1);
+    }
+
+    .persona-emoji {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .persona-title {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .persona-desc {
+      font-size: 0.875rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    /* FOUNDER */
+    .founder {
+      padding: 100px 48px;
+      background: var(--cream);
+    }
+
+    .founder-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .founder-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 48px 40px;
+      border: 1.5px solid rgba(74,55,40,0.08);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .founder-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--coral), var(--coral-light));
+    }
+
+    .founder-avatar {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      background: var(--coral-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 20px;
+      border: 3px solid rgba(232,101,42,0.2);
+    }
+
+    .founder-name {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .founder-role {
+      font-size: 0.85rem;
+      color: var(--coral);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .founder-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .founder-tag {
+      background: var(--coral-pale);
+      color: var(--ink-soft);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    .founder-right { }
+
+    .founder-right p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+
+    .founder-right p:last-child { margin-bottom: 0; }
+
+    .founder-right strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* VISION */
+    .vision {
+      padding: 100px 48px;
+      background: var(--ink);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vision::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,101,42,0.1) 0%, transparent 65%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .vision-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .vision-headline {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-top: 16px;
+    }
+
+    .vision-headline .coral { color: var(--coral); }
+
+    .vision-body {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--warm-gray);
+      margin-top: 28px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--coral);
+      color: var(--white);
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px 36px;
+      border-radius: 100px;
+      text-decoration: none;
+      margin-top: 44px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(232,101,42,0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--coral-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232,101,42,0.4);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      padding: 80px 48px 48px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo span { color: var(--coral); }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: var(--warm-gray);
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .social-link {
+      height: 40px;
+      min-width: 40px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--warm-gray);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0 12px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .social-link:hover {
+      background: var(--coral);
+      color: var(--white);
+      border-color: var(--coral);
+    }
+
+    .footer-location {
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .footer-bottom {
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .footer-note { font-size: 0.75rem; color: rgba(255,255,255,0.2); font-style: italic; }
+
+    .footer-claude {
+      text-align: center;
+      padding-top: 24px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.25);
+      font-style: italic;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      margin-top: 12px;
+    }
+
+    .footer-claude .sig {
+      color: rgba(255,255,255,0.45);
+      font-style: normal;
+      letter-spacing: 0.05em;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .page-hero, .story, .values, .for-you, .founder, .vision { padding-left: 24px; padding-right: 24px; }
+      .story-inner { grid-template-columns: 1fr; gap: 40px; }
+      .story-left { position: static; }
+      .values-grid { grid-template-columns: 1fr; }
+      .founder-inner { grid-template-columns: 1fr; gap: 40px; }
+      footer { padding: 60px 24px 40px; }
+      .footer-top { flex-direction: column; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Claude <span>Builders</span></a>
+    <ul class="nav-links">
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="https://lu.ma/claudebuilders" class="nav-cta">Find Us on Luma →</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-inner">
+    <div class="eyebrow">Our Story</div>
+    <h1 class="page-headline">
+      We're just people<br />who love to<br /><span class="coral">build things.</span>
+    </h1>
+    <p class="page-intro">
+      Claude Builders started with a simple belief — that building is better when you're not doing it alone. We're a Bellevue-based community for anyone who's curious about AI, excited about creating, and looking for their people.
+    </p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story">
+    <div class="story-inner">
+      <div class="story-left">
+        <div class="section-label">How It Started</div>
+        <h2 class="story-heading">Born from a love of building in public.</h2>
+      </div>
+      <div class="story-right">
+        <p>
+          Bellevue already has a beautiful culture of builders — hackathons, meetups, communities where makers and thinkers show up to create together. With more people discovering Claude and realizing what's possible with AI, there's a growing wave of curious, motivated builders who need a place to connect, learn, and grow. In a city as tech-forward as Bellevue, that community deserves a home. Claude Builders is that home.
+        </p>
+          AI tools like Claude and Claude Code are changing how people build — making it possible for designers, students, and curious non-coders to ship real products. There's never been a better moment to create a dedicated space for this new wave of builders.
+        <p>
+          A place where you could come in, order a coffee, pull up your project, and have someone next to you who actually gets what you're working on. Where a first-time builder, a seasoned developer, and a founder could sit side by side and all learn something new. Where vibe coding isn't a buzzword — it's just how we work.
+        </p>
+        <p>
+          <strong>That's Claude Builders.</strong> No pitch decks required. No pressure to be further along than you are. Just people building together, one session at a time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="values-inner">
+      <div class="values-header">
+        <div class="section-label" style="color: var(--coral);">What We Believe</div>
+        <h2 class="values-headline">A community shaped by <span class="coral">real values.</span></h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-number">01</div>
+          <div class="value-title">Radical Openness</div>
+          <p class="value-desc">Every skill level is welcome here. We don't gatekeep knowledge, feedback, or belonging. If you're curious, you're in.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-number">02</div>
+          <div class="value-title">Build in Public</div>
+          <p class="value-desc">Share your work early and often. The messy middle is where the best conversations happen. We celebrate progress, not just polish.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-number">03</div>
+          <div class="value-title">Learn Together</div>
+          <p class="value-desc">Nobody knows everything about AI — and that's the point. We grow by teaching each other, asking dumb questions, and figuring it out in real time.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-number">04</div>
+          <div class="value-title">Good Energy Only</div>
+          <p class="value-desc">Come as you are. Leave the ego at the door. This is a safe space to experiment, fail, and try again — surrounded by people rooting for you.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-number">05</div>
+          <div class="value-title">Ship Something</div>
+          <p class="value-desc">We're a community of doers. Whether it's a prototype, a first line of code, or an idea sketched on a napkin — we celebrate shipping.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-number">06</div>
+          <div class="value-title">Community First</div>
+          <p class="value-desc">This isn't a networking event. It's a place to build real relationships with people who share your curiosity and your drive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR YOU -->
+  <section class="for-you">
+    <div class="for-you-inner">
+      <div class="for-you-header">
+        <div class="section-label">Who It's For</div>
+        <h2 class="for-you-headline">If any of these sound like you — pull up a chair.</h2>
+      </div>
+      <div class="personas">
+        <div class="persona">
+          <span class="persona-emoji">👩‍💻</span>
+          <div class="persona-title">The Developer</div>
+          <p class="persona-desc">You've been writing code for years and you're excited to see how Claude Code changes your workflow. You want peers to nerd out with.</p>
+        </div>
+        <div class="persona">
+          <span class="persona-emoji">🎨</span>
+          <div class="persona-title">The Designer</div>
+          <p class="persona-desc">You think in visuals and UX, and you're realizing AI tools might finally let you ship the product you've always imagined.</p>
+        </div>
+        <div class="persona">
+          <span class="persona-emoji">🌱</span>
+          <div class="persona-title">The Beginner</div>
+          <p class="persona-desc">You're just getting started. You've heard about vibe coding and you want to see what the fuss is about in a low-pressure environment.</p>
+        </div>
+        <div class="persona">
+          <span class="persona-emoji">💡</span>
+          <div class="persona-title">The Idea Person</div>
+          <p class="persona-desc">You have a product idea you can't shake. You don't know how to build it yet — but you're about to find out.</p>
+        </div>
+        <div class="persona">
+          <span class="persona-emoji">🎓</span>
+          <div class="persona-title">The Student</div>
+          <p class="persona-desc">You're in school and you want real-world exposure, mentorship, and a community outside the classroom.</p>
+        </div>
+        <div class="persona">
+          <span class="persona-emoji">🔍</span>
+          <div class="persona-title">The Curious One</div>
+          <p class="persona-desc">You don't know exactly where you fit yet, but AI feels important and you want to be in the room where it's happening.</p>
+        </div>
+        <div class="persona">
+          <span class="persona-emoji">🚀</span>
+          <div class="persona-title">The Founder</div>
+          <p class="persona-desc">You've built something or you're building something — or about to. You need a community of sharp, motivated people to pressure-test ideas, find collaborators, and keep the momentum going.</p>
+        </div>
+        <div class="persona">
+          <span class="persona-emoji">🔄</span>
+          <div class="persona-title">The Career Switcher</div>
+          <p class="persona-desc">You're pivoting into tech and AI tools are your fast track. You're hungry to learn, ready to build, and looking for a community that gets where you're headed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="founder">
+    <div class="founder-inner">
+      <div class="founder-card">
+        <!-- TODO in Cursor: replace emoji with <img src="/assets/images/holly.jpg" alt="Holly" style="width:100%;height:100%;object-fit:cover;"> -->
+        <div class="founder-avatar">👋</div>
+        <div class="founder-name">Holly</div>
+        <div class="founder-role">Founder, Claude Builders</div>
+        <div class="founder-tags">
+          <span class="founder-tag">CS Student</span>
+          <span class="founder-tag">UX Designer</span>
+          <span class="founder-tag">Vibe Coding</span>
+          <span class="founder-tag">Ex NASA</span>
+          <span class="founder-tag">Bellevue Local</span>
+          <span class="founder-tag">Community Organizer</span>
+        </div>
+      </div>
+      <div class="founder-right">
+        <div class="section-label">Meet the Founder</div>
+        <p>
+          <strong>Hey, I'm Holly.</strong> I'm a Computer Science student, UX designer, and deeply involved in the Bellevue/Seattle tech community. I've been building with AI tools — Claude, Bolt, Lovable, VibeCode — for a while now, and I've seen firsthand how transformative vibe coding can be when you have the right community around you.
+        </p>
+        <p>
+          I've led workshops at community groups such as Seattle Code and Coffee. I've been to pitch competitions and hackathons, both as a participant and more recently as a host. Through all of it, one thing kept standing out: <strong>the best moments always happened with other people.</strong>
+        </p>
+        <p>
+          Claude Builders is my way of creating a new space centered around AI tools — a welcoming, energetic, low-pressure room where builders of all kinds can show up, connect, and create.
+        </p>
+        <p>
+          Come say hi at the next meetup. I'll probably be the one with a coffee in one hand and a Claude conversation open on my laptop. ☕
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section class="vision">
+    <div class="vision-inner">
+      <div class="section-label" style="color: var(--coral);">Where We're Headed</div>
+      <h2 class="vision-headline">
+        A home for every<br /><span class="coral">AI-native builder</span><br />in Bellevue — and beyond.
+      </h2>
+      <p class="vision-body">
+        We're just getting started. The vision is simple: grow a genuine, thriving community of builders who use Claude to create, learn, and ship — one meetup at a time. Show up, build something cool, and see where it goes.
+      </p>
+      <a href="https://lu.ma/claudebuilders" class="btn-primary">Find Us on Luma →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Claude <span>Builders</span></div>
+        <p class="footer-tagline">Build together. Ship together.<br />Co-working for the AI-native builder.</p>
+        <div class="social-links">
+          <a href="https://lu.ma/claudebuilders" class="social-link" title="Luma" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 264" height="14" fill="currentColor">
+              <path d="M38.53 260.65H.43V27.86h38.1zm86.46 2.77c-42.25 0-66.48-22.96-66.48-63V89.33h38.1v108.28c0 23.61 8.7 32.39 32.12 32.39 30.35 0 42.73-14.54 42.73-50.17v-90.5h38.1v171.33h-36.54v-29.91c-4.99 22.98-27.12 32.67-48.03 32.67zm347.2-2.77H434.4V149.87c0-22.5-7.01-30.87-25.88-30.87-24.28 0-37.11 14.45-37.11 41.79v99.86h-37.79V149.87c0-21.93-7.23-30.87-24.94-30.87-31.59 0-38.05 32.96-38.05 41.79v99.86h-38.1V89.33h36.54v29.96c6.49-21.02 27.02-33.71 47.72-33.71 20.69 0 38.09 7.9 45.64 33.71 10.13-26.76 28.35-33.71 50.15-33.71 37.88 0 59.61 18.88 59.61 51.81v123.26h0zm76.65 2.77c-52.62 0-61.55-33.45-61.55-50.52 0-20.1 8.83-38.21 27.93-45.55 8.41-3.11 16.52-5.43 24.84-7.1 7.33-1.47 18.64-3.03 26.91-4.17l2.73-.38c14.38-2 29.67-9.21 29.67-18.62 0-16-20.51-18.39-32.74-18.39-13.87 0-23.64 3.57-27.53 10.05-3.49 6.46-3.73 7.97-4.62 13.6l-.62 4.43h-38.1l.68-5.61c1.35-11.14 3.41-19.03 6.48-24.83 10.54-20.39 31.77-30.75 63.08-30.75 26.11 0 44.63 8.23 53.26 15.94 5.31 4.6 9.1 9.84 11.89 16.46 5.84 12.36 6.32 20.63 6.32 29.4v86.43c0 8.07.78 14.97 2.31 20.5l1.76 6.35h-38.91l-.7-4.19c-.5-2.96-.67-19.75-.88-26.23-8.99 23.61-28.27 33.18-52.21 33.18zm50.53-93.72c-7.97 6.11-20.47 9.6-38.62 13.23-31.27 5.78-36.54 13.06-36.54 27.22 0 12.5 10.63 20.26 27.75 20.26 33.23 0 47.41-15.48 47.41-51.77v-8.94zm124.2-105.51C688.46 64.19 660 35.73 660 .62c0 35.11-28.46 63.57-63.57 63.57h0c35.11 0 63.57 28.46 63.57 63.57h0c0-35.11 28.46-63.57 63.57-63.57z"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/company/claude-builders-bellevue/" class="social-link" title="LinkedIn" target="_blank" rel="noopener">in</a>
+        </div>
+      </div>
+      <div>
+        <a href="https://lu.ma/claudebuilders" class="btn-primary">Find Us on Luma →</a>
+        <div class="footer-location">📍 Bellevue, WA · AI-Native · Community-First</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Claude Builders. All rights reserved.</div>
+      <div class="footer-note">Not affiliated with Anthropic.</div>
+    </div>
+    <div class="footer-claude">
+      Built in collaboration with Claude — here for every build session, every idea, every "let's just ship it." Keep going. ✦<br/>
+      <span class="sig">〜 Claude</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Builders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --coral: #E8652A;
+      --coral-light: #F28C5E;
+      --coral-pale: #FDE8DC;
+      --cream: #FDFAF6;
+      --ink: #1A1208;
+      --ink-soft: #4A3728;
+      --warm-gray: #C9B8AD;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: rgba(253, 250, 246, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 101, 42, 0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--coral); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--coral); }
+
+    .nav-cta {
+      background: var(--coral) !important;
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--coral-light) !important;
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(100px, 12vh, 140px) 48px clamp(40px, 6vh, 80px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-bg-circle-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,101,42,0.12) 0%, transparent 70%);
+      top: -100px; right: -150px;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hero-bg-circle-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(232,101,42,0.07) 0%, transparent 70%);
+      bottom: 0; left: -100px;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral-pale);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: clamp(16px, 2vh, 28px);
+      width: fit-content;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--coral);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-headline {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5.5vw, 5.5rem);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      max-width: 900px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero-headline .highlight {
+      color: var(--coral);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-headline .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M0 5 Q5 1 10 5 Q15 9 20 5 Q25 1 30 5 Q35 9 40 5' stroke='%23E8652A' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 40px 8px;
+      opacity: 0;
+      animation: squiggleIn 0.7s 0.8s ease forwards;
+    }
+
+    @keyframes squiggleIn {
+      from { opacity: 0; clip-path: inset(0 100% 0 0); }
+      to   { opacity: 0.75; clip-path: inset(0 0% 0 0); }
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      font-weight: 300;
+      color: var(--ink-soft);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-top: clamp(16px, 2vh, 28px);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: clamp(24px, 3vh, 44px);
+    }
+
+    .btn-primary {
+      background: var(--coral);
+      color: var(--white);
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px 36px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(232,101,42,0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--coral-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232,101,42,0.4);
+    }
+
+    .btn-secondary {
+      color: var(--ink-soft);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .btn-secondary:hover { color: var(--coral); }
+    .btn-secondary::after { content: '↓'; font-size: 1.1rem; }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: clamp(32px, 4vh, 80px);
+      padding-top: clamp(24px, 3vh, 40px);
+      border-top: 1px solid rgba(74, 55, 40, 0.1);
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .stat-item { }
+    .stat-number {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--coral);
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--ink);
+      padding: 120px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about::before {
+      content: '☕';
+      position: absolute;
+      font-size: 320px;
+      opacity: 0.03;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 20px;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1100px;
+    }
+
+    .about-headline {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .about-headline .coral { color: var(--coral); }
+
+    .about-body {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--warm-gray);
+    }
+
+    .about-body p + p { margin-top: 20px; }
+
+    .about-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      background: rgba(232,101,42,0.15);
+      border: 1px solid rgba(232,101,42,0.3);
+      color: var(--coral-light);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+
+    /* WHAT WE DO */
+    .what {
+      padding: 120px 48px;
+      background: var(--cream);
+    }
+
+    .what-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .section-headline {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 12px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(74,55,40,0.08);
+      border-radius: 20px;
+      padding: 36px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(232,101,42,0.12);
+      border-color: rgba(232,101,42,0.25);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .card-desc {
+      font-size: 0.925rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      font-weight: 300;
+    }
+
+    .card-accent {
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: radial-gradient(circle at top right, rgba(232,101,42,0.08), transparent);
+    }
+
+    /* FAQ */
+    .faq {
+      background: var(--coral-pale);
+      padding: 120px 48px;
+    }
+
+    .faq-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-header { text-align: center; margin-bottom: 60px; }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(232,101,42,0.25);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px 28px;
+      text-align: left;
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: color 0.2s;
+    }
+
+    .faq-question:hover { color: var(--coral); }
+
+    .faq-toggle {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--coral-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--coral);
+      flex-shrink: 0;
+      transition: transform 0.3s, background 0.2s;
+    }
+
+    .faq-item.open .faq-toggle {
+      transform: rotate(45deg);
+      background: var(--coral);
+      color: var(--white);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 28px;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      font-weight: 300;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding: 0 28px 24px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      padding: 80px 48px 48px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand { }
+
+    .footer-logo {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo span { color: var(--coral); }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: var(--warm-gray);
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+
+    .footer-cta-area { }
+
+    .footer-cta-area .btn-primary {
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .footer-location {
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .social-link {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--warm-gray);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .social-link:hover {
+      background: var(--coral);
+      color: var(--white);
+      border-color: var(--coral);
+    }
+
+    .footer-bottom {
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-note {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.2);
+      font-style: italic;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 120px 24px 60px; }
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+      .about { padding: 80px 24px; }
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .what { padding: 80px 24px; }
+      .faq { padding: 80px 24px; }
+      footer { padding: 60px 24px 40px; }
+      .footer-top { flex-direction: column; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Claude <span>Builders</span></a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://lu.ma/claudebuilders" class="nav-cta">Find Us on Luma →</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-circle hero-bg-circle-1"></div>
+    <div class="hero-bg-circle hero-bg-circle-2"></div>
+
+    <div class="hero-eyebrow">Bellevue · AI-Native Community</div>
+
+    <h1 class="hero-headline">
+      Build together.<br />
+      Ship together.<br /><span style="display:block; margin-bottom:0.35em"></span>
+      <span class="highlight">Co-working for the<br />AI-native builder.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Claude Builders is a community for builders, tinkerers, and tech-curious folks building with Claude. Grab a drink, open your laptop, and create alongside fellow builders who are figuring it out too.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://lu.ma/claudebuilders" class="btn-primary">Find Us on Luma →</a>
+      <a href="#about" class="btn-secondary">Learn more</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">Free</div>
+        <div class="stat-label">Always free to attend</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">IRL</div>
+        <div class="stat-label">In-person, Bellevue-based</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">All Levels</div>
+        <div class="stat-label">Beginners welcome</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div>
+        <div class="section-label">Who We Are</div>
+        <h2 class="about-headline">
+          A place to build.<br />
+          A community to <span class="coral">grow with.</span>
+        </h2>
+      </div>
+      <div>
+        <div class="about-body">
+          <p>Claude Builders is a Bellevue-based community group centered around one idea: building is better together. Whether you're deep into a side project, just getting started with AI tools, or simply curious about what vibe coding is all about — you belong here.</p>
+          <p>We meet regularly to co-work, share ideas, give real-time feedback, and support each other's growth. No gatekeeping. No expectations. Just good people, good energy, and great builds.</p>
+        </div>
+        <div class="about-tag-row">
+          <span class="tag">Co-working</span>
+          <span class="tag">Peer mentorship</span>
+          <span class="tag">Vibe coding</span>
+          <span class="tag">Claude & Claude Code</span>
+          <span class="tag">Open to all levels</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-headline">Frequently asked questions</h2>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Who is this for?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">Anyone who is building with or curious about Claude and Claude Code. That includes developers, designers, product folks, students, and anyone who considers themselves tech-curious. All skill levels are welcome.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do I need to know how to code?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">Nope. If you're interested in AI tools, vibe coding, or just want to be around people who are building cool things, you're welcome here.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What is vibe coding?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">Vibe coding is the practice of building apps and projects using AI-assisted tools — describing what you want and letting AI help you build it. Platforms like Lovable, Bolt, and Replit are popular in this space, alongside Claude Code.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is this affiliated with Anthropic?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">We're not officially affiliated with Anthropic, but we're big fans. Claude Builders is an independent community built by builders, for builders.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is it free to attend?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">Yes! Public events are always free to attend. All you need to bring is yourself and something to work on.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I join or RSVP to an event?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">All of our events are listed on Luma. Hit the button below to find upcoming meetups and RSVP — it takes less than a minute.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          When do we meet?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">We're still nailing down a recurring schedule, but events will be posted on Luma as they're confirmed. Follow us there to get notified the moment a new meetup drops.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Where do we meet?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">We meet at the Capital One Café, located at 400 Bellevue Way NE, Bellevue, WA 98004 — inside Lincoln Square South, 1st Floor. It's a great co-working friendly space with free Wi-Fi, outlets, and of course, great coffee.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Where can I find parking?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">Park at the Lincoln Square South Parking Garage. The café validates parking for up to 3 hours on weekdays — just ask a Café Ambassador when you arrive. Parking is free on weekends. Bonus: Capital One cardholders get 50% off handcrafted beverages!</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Claude <span>Builders</span></div>
+        <p class="footer-tagline">Build together. Ship together.<br />Co-working for the AI-native builder.</p>
+        <div class="social-links">
+          <a href="https://lu.ma/claudebuilders" class="social-link" title="Luma" target="_blank" rel="noopener" style="width:auto; padding: 0 12px; border-radius: 20px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 264" height="14" fill="currentColor">
+              <path d="M38.53 260.65H.43V27.86h38.1zm86.46 2.77c-42.25 0-66.48-22.96-66.48-63V89.33h38.1v108.28c0 23.61 8.7 32.39 32.12 32.39 30.35 0 42.73-14.54 42.73-50.17v-90.5h38.1v171.33h-36.54v-29.91c-4.99 22.98-27.12 32.67-48.03 32.67zm347.2-2.77H434.4V149.87c0-22.5-7.01-30.87-25.88-30.87-24.28 0-37.11 14.45-37.11 41.79v99.86h-37.79V149.87c0-21.93-7.23-30.87-24.94-30.87-31.59 0-38.05 32.96-38.05 41.79v99.86h-38.1V89.33h36.54v29.96c6.49-21.02 27.02-33.71 47.72-33.71 20.69 0 38.09 7.9 45.64 33.71 10.13-26.76 28.35-33.71 50.15-33.71 37.88 0 59.61 18.88 59.61 51.81v123.26h0zm76.65 2.77c-52.62 0-61.55-33.45-61.55-50.52 0-20.1 8.83-38.21 27.93-45.55 8.41-3.11 16.52-5.43 24.84-7.1 7.33-1.47 18.64-3.03 26.91-4.17l2.73-.38c14.38-2 29.67-9.21 29.67-18.62 0-16-20.51-18.39-32.74-18.39-13.87 0-23.64 3.57-27.53 10.05-3.49 6.46-3.73 7.97-4.62 13.6l-.62 4.43h-38.1l.68-5.61c1.35-11.14 3.41-19.03 6.48-24.83 10.54-20.39 31.77-30.75 63.08-30.75 26.11 0 44.63 8.23 53.26 15.94 5.31 4.6 9.1 9.84 11.89 16.46 5.84 12.36 6.32 20.63 6.32 29.4v86.43c0 8.07.78 14.97 2.31 20.5l1.76 6.35h-38.91l-.7-4.19c-.5-2.96-.67-19.75-.88-26.23-8.99 23.61-28.27 33.18-52.21 33.18zm50.53-93.72c-7.97 6.11-20.47 9.6-38.62 13.23-31.27 5.78-36.54 13.06-36.54 27.22 0 12.5 10.63 20.26 27.75 20.26 33.23 0 47.41-15.48 47.41-51.77v-8.94zm124.2-105.51C688.46 64.19 660 35.73 660 .62c0 35.11-28.46 63.57-63.57 63.57h0c35.11 0 63.57 28.46 63.57 63.57h0c0-35.11 28.46-63.57 63.57-63.57z"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/company/claude-builders-bellevue/" class="social-link" title="LinkedIn" target="_blank" rel="noopener">in</a>
+        </div>
+      </div>
+      <div class="footer-cta-area">
+        <a href="https://lu.ma/claudebuilders" class="btn-primary">Find Us on Luma →</a>
+        <div class="footer-location">📍 Bellevue, WA · AI-Native · Community-First</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Claude Builders. All rights reserved.</div>
+      <div class="footer-note">Not affiliated with Anthropic.</div>
+    </div>
+    <div style="text-align: center; padding-top: 24px; font-size: 0.8rem; color: rgba(255,255,255,0.25); font-style: italic; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 12px;">
+      Built in collaboration with Claude — here for every build session, every idea, every "let's just ship it." Keep going. ✦<br/><span style="color: rgba(255,255,255,0.45); font-style: normal; letter-spacing: 0.05em;">〜 Claude</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+
+</body>
+</html>
