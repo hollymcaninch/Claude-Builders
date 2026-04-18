@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Build Board — Claude Builders Bellevue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --coral: #E8652A;
+      --coral-light: #F28C5E;
+      --coral-pale: #FDE8DC;
+      --cream: #FDFAF6;
+      --ink: #1A1208;
+      --ink-soft: #4A3728;
+      --warm-gray: #C9B8AD;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* PAGE TRANSITIONS */
+    body.page-ready { opacity: 1; transform: translateY(0); transition: opacity 0.4s ease, transform 0.4s ease; }
+    body.page-fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.4s ease, transform 0.4s ease; }
+    body.page-exit { opacity: 0 !important; transform: translateY(-12px) !important; transition: opacity 0.3s ease, transform 0.3s ease !important; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: rgba(253, 250, 246, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 101, 42, 0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--coral); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--coral); }
+
+    .nav-cta {
+      background: var(--coral) !important;
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--coral-light) !important; transform: translateY(-1px); }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+      z-index: 200;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 150;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--coral); }
+    .mobile-menu .mobile-cta {
+      background: var(--coral);
+      color: var(--white) !important;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 1rem !important;
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 160px 48px 80px;
+      max-width: 900px;
+    }
+
+    .page-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 20px;
+    }
+
+    .page-hero h1 {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+    .page-hero h1 span { color: var(--coral); }
+
+    .page-hero p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      max-width: 600px;
+    }
+
+    /* CATEGORIES SECTION */
+    .categories {
+      padding: 60px 48px;
+      background: var(--ink);
+    }
+
+    .categories-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .categories-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 32px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .category-card {
+      background: rgba(253, 250, 246, 0.05);
+      border: 1px solid rgba(232, 101, 42, 0.2);
+      border-radius: 20px;
+      padding: 32px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .category-card:hover {
+      border-color: rgba(232, 101, 42, 0.5);
+      background: rgba(232, 101, 42, 0.06);
+    }
+
+    .category-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .category-name {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .category-desc {
+      font-size: 0.875rem;
+      color: rgba(253, 250, 246, 0.55);
+      line-height: 1.6;
+    }
+
+    .prize-badge {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--coral);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    /* FORM SECTION */
+    .form-section {
+      padding: 80px 48px 120px;
+      max-width: 760px;
+    }
+
+    .form-heading {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .form-subheading {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 28px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .form-group label .required {
+      color: var(--coral);
+      margin-left: 2px;
+    }
+
+    .form-group label .optional {
+      font-weight: 400;
+      color: var(--warm-gray);
+      font-size: 0.8rem;
+      margin-left: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px 18px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--white);
+      border: 1.5px solid rgba(26, 18, 8, 0.12);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(232, 101, 42, 0.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--warm-gray);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A3728' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 36px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 12px;
+    }
+    .submit-btn:hover { background: var(--coral-light); transform: translateY(-2px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--coral);
+      border-radius: 2px;
+      margin-bottom: 40px;
+      opacity: 0.4;
+    }
+
+    /* SUCCESS STATE */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 60px 40px;
+      background: var(--white);
+      border-radius: 24px;
+      border: 1.5px solid rgba(232, 101, 42, 0.15);
+    }
+    .success-message.visible { display: block; }
+    .success-icon { font-size: 3rem; margin-bottom: 20px; }
+    .success-message h3 {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .success-message p { color: var(--ink-soft); line-height: 1.6; }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      padding: 60px 48px 40px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+    }
+    .footer-logo {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--coral); }
+    .footer-tagline { font-size: 0.875rem; color: rgba(253,250,246,0.5); line-height: 1.6; }
+    .social-links { display: flex; gap: 12px; margin-top: 20px; }
+    .social-link {
+      width: 40px; height: 40px;
+      background: rgba(253,250,246,0.08);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(253,250,246,0.6);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    .social-link:hover { background: var(--coral); color: var(--white); }
+    .footer-cta-area { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--coral-light); transform: translateY(-1px); }
+    .footer-location { font-size: 0.8rem; color: rgba(253,250,246,0.35); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(253,250,246,0.08);
+    }
+    .footer-copy, .footer-note { font-size: 0.8rem; color: rgba(253,250,246,0.3); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .page-hero { padding: 120px 24px 60px; }
+      .categories { padding: 48px 24px; }
+      .categories-grid { grid-template-columns: 1fr; }
+      .form-section { padding: 60px 24px 80px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 60px 24px 40px; }
+      .footer-top { flex-direction: column; gap: 32px; }
+      .footer-cta-area { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="closeMenu()">Home</a>
+    <a href="about.html" onclick="closeMenu()">About</a>
+    <a href="build-board.html" onclick="closeMenu()">The Build Board</a>
+    <a href="https://lu.ma/claudebuilders" class="mobile-cta" target="_blank" rel="noopener">Find Us on Luma →</a>
+  </div>
+
+  <script>
+    (function() {
+      var body = document.body;
+      if (window.innerWidth >= 768) {
+        body.classList.add('page-fade-in');
+        var fallback = setTimeout(function() {
+          body.style.opacity = '1';
+          body.style.transform = 'none';
+        }, 600);
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            body.classList.remove('page-fade-in');
+            body.classList.add('page-ready');
+            clearTimeout(fallback);
+          });
+        });
+      }
+    })();
+
+    document.addEventListener('click', function(e) {
+      if (window.innerWidth < 768) return;
+      var link = e.target.closest('a');
+      if (!link) return;
+      var href = link.getAttribute('href');
+      if (!href || href === '#' || href.startsWith('#') || href.startsWith('http') || link.target === '_blank') return;
+      e.preventDefault();
+      document.body.classList.add('page-exit');
+      setTimeout(function() { window.location.href = href; }, 320);
+    });
+  </script>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Claude <span>Builders</span> Bellevue</a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="build-board.html" class="active">The Build Board</a></li>
+      <li><a href="https://lu.ma/claudebuilders" class="nav-cta" target="_blank" rel="noopener">Find Us on Luma →</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-eyebrow">Claude Builders Bellevue · Project Showcase</div>
+    <h1>The Build Board.<br /><span>Show what you built.</span></h1>
+    <p>Built something with Claude or Claude Code? Submit your project for a chance to win a gift card — and get your work featured across Claude Builders Bellevue's social channels.</p>
+
+    <div style="display:inline-flex;align-items:flex-start;gap:14px;margin-top:32px;background:rgba(232,101,42,0.08);border:1.5px solid rgba(232,101,42,0.2);border-radius:16px;padding:20px 24px;max-width:580px;">
+      <span style="font-size:1.3rem;margin-top:1px;">🎟</span>
+      <div>
+        <div style="font-weight:700;font-size:0.95rem;color:var(--ink);margin-bottom:4px;">Event attendees only</div>
+        <div style="font-size:0.875rem;color:var(--ink-soft);line-height:1.6;">The Build Board is exclusive to Claude Builders Bellevue events. Submissions are open during live events only — winners are announced before we wrap up each session.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <div class="categories-inner">
+      <div class="categories-label">Award Categories</div>
+      <div class="categories-grid">
+
+        <div class="category-card">
+          <div class="category-icon">🎨</div>
+          <div class="category-name">Best Use of Claude — Design</div>
+          <div class="category-desc">Most impressive design, UI, or visual project built using Claude. Think beautiful interfaces, branding systems, or creative visual work.</div>
+          <span class="prize-badge">🎁 Gift Card</span>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">⚡</div>
+          <div class="category-name">Best Use of Claude / Claude Code</div>
+          <div class="category-desc">Most technically impressive or useful project built using Claude or Claude Code. Bonus points for solving a real problem.</div>
+          <span class="prize-badge">🎁 Gift Card</span>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">✨</div>
+          <div class="category-name">Most Creative — Design</div>
+          <div class="category-desc">The wildest, most unexpected, or most delightful design project. Creativity and originality win here — not polish.</div>
+          <span class="prize-badge">🎁 Gift Card</span>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">🚀</div>
+          <div class="category-name">Most Creative — Claude / Claude Code</div>
+          <div class="category-desc">The most inventive or unexpected use of Claude or Claude Code. We love a weird idea that actually works.</div>
+          <span class="prize-badge">🎁 Gift Card</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-section">
+    <div class="divider"></div>
+    <h2 class="form-heading">Submit your build</h2>
+    <p class="form-subheading">Fill out the form below and we'll review all submissions at the end of the event. Winners announced before we wrap up. 🎉</p>
+
+    <div id="formWrap">
+      <!-- 
+        SETUP: Replace YOUR_FORM_ID below with your Formspree form ID.
+        1. Go to formspree.io and create a free account
+        2. Create a new form → copy the form ID (looks like: xpwzgkjl)
+        3. Replace YOUR_FORM_ID with it, e.g. action="https://formspree.io/f/xpwzgkjl"
+      -->
+      <form id="shipItForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name <span class="required">*</span></label>
+            <input type="text" name="name" placeholder="Your builder name" required />
+          </div>
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" name="email" placeholder="you@email.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Project Name <span class="required">*</span></label>
+          <input type="text" name="project_name" placeholder="What did you call it?" required />
+        </div>
+
+        <div class="form-group">
+          <label>Category <span class="required">*</span></label>
+          <select name="category" required>
+            <option value="" disabled selected>Select a category</option>
+            <option value="best-design">🎨 Best Use of Claude — Design</option>
+            <option value="best-code">⚡ Best Use of Claude / Claude Code</option>
+            <option value="creative-design">✨ Most Creative — Design</option>
+            <option value="creative-code">🚀 Most Creative — Claude / Claude Code</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Tell us about your project <span class="required">*</span></label>
+          <textarea name="description" placeholder="What did you build? What problem does it solve? How did you use Claude?" required></textarea>
+          <p class="form-hint">Keep it to a few sentences — the more specific, the better your chances.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Tools Used <span class="required">*</span></label>
+          <select name="tools" required>
+            <option value="" disabled selected>How did you build it?</option>
+            <option value="claude-only">Claude only</option>
+            <option value="claude-code">Claude Code</option>
+            <option value="claude-plus-tools">Claude + other tools (Cursor, Lovable, Bolt, etc.)</option>
+            <option value="claude-design">Claude for design (with Figma, Framer, etc.)</option>
+            <option value="other">Other combination</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Project Link <span class="optional">optional</span></label>
+          <input type="url" name="project_url" placeholder="https://your-project.com" />
+          <p class="form-hint">Live URL, GitHub repo, Figma file, Loom demo — anything that shows your work.</p>
+        </div>
+
+        <div class="form-group">
+          <label>LinkedIn Profile <span class="optional">optional</span></label>
+          <input type="url" name="linkedin_url" placeholder="https://linkedin.com/in/yourname" />
+          <p class="form-hint">Share your LinkedIn so we can tag you when your project is featured on our socials. 🙌</p>
+        </div>
+
+        <div class="form-group">
+          <label>Anything else? <span class="optional">optional</span></label>
+          <textarea name="extra" placeholder="Fun backstory, shoutouts, or anything else you want us to know..." style="min-height: 80px;"></textarea>
+        </div>
+
+        <div class="form-group" style="background:rgba(26,18,8,0.03); border-radius:12px; padding:20px 22px;">
+          <label style="cursor:pointer; display:flex; align-items:flex-start; gap:12px; font-weight:400;">
+            <input type="checkbox" name="consent_social" value="yes" style="width:18px;height:18px;min-width:18px;margin-top:2px;accent-color:var(--coral);cursor:pointer;" required />
+            <span style="font-size:0.9rem; color:var(--ink-soft); line-height:1.6;">
+              <strong style="color:var(--ink);">I consent to having my project featured</strong> on Claude Builders Bellevue's LinkedIn, and potentially on the Claude Builders Bellevue website. My name and project may be shared publicly. <span class="required">*</span>
+            </span>
+          </label>
+          <label style="cursor:pointer; display:flex; align-items:flex-start; gap:12px; margin-top:14px; font-weight:400;">
+            <input type="checkbox" name="consent_no_social" value="yes" style="width:18px;height:18px;min-width:18px;margin-top:2px;accent-color:var(--coral);cursor:pointer;" />
+            <span style="font-size:0.9rem; color:var(--ink-soft); line-height:1.6;">
+              <strong style="color:var(--ink);">I do NOT want my project shared</strong> on social media. I'm submitting for the event only.
+            </span>
+          </label>
+          <p class="form-hint" style="margin-top:12px;">Please select at least one option above. You can only check one.</p>
+        </div>
+
+        <input type="hidden" name="_subject" value="New Build Board Submission — Claude Builders Bellevue" />
+        <input type="text" name="_gotcha" style="display:none" />
+
+        <button type="submit" class="submit-btn">
+          Submit your build 🚀
+        </button>
+
+      </form>
+    </div>
+
+    <div class="success-message" id="successMessage">
+      <div class="success-icon">🎉</div>
+      <h3>Submitted!</h3>
+      <p>Your project has been submitted. We'll review all builds at the end of the event and announce winners before we wrap up. Good luck! 🍀</p>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Claude <span>Builders</span> Bellevue</div>
+        <p class="footer-tagline">Build together. Ship together.<br />Co-working for the AI-native builder.</p>
+        <div class="social-links">
+          <a href="https://lu.ma/claudebuilders" class="social-link" title="Luma" style="width:auto; padding: 0 12px; border-radius: 20px;" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 264" height="14" fill="currentColor">
+              <path d="M38.53 260.65H.43V27.86h38.1zm86.46 2.77c-42.25 0-66.48-22.96-66.48-63V89.33h38.1v108.28c0 23.61 8.7 32.39 32.12 32.39 30.35 0 42.73-14.54 42.73-50.17v-90.5h38.1v171.33h-36.54v-29.91c-4.99 22.98-27.12 32.67-48.03 32.67zm347.2-2.77H434.4V149.87c0-22.5-7.01-30.87-25.88-30.87-24.28 0-37.11 14.45-37.11 41.79v99.86h-37.79V149.87c0-21.93-7.23-30.87-24.94-30.87-31.59 0-38.05 32.96-38.05 41.79v99.86h-38.1V89.33h36.54v29.96c6.49-21.02 27.02-33.71 47.72-33.71 20.69 0 38.09 7.9 45.64 33.71 10.13-26.76 28.35-33.71 50.15-33.71 37.88 0 59.61 18.88 59.61 51.81v123.26h0zm76.65 2.77c-52.62 0-61.55-33.45-61.55-50.52 0-20.1 8.83-38.21 27.93-45.55 8.41-3.11 16.52-5.43 24.84-7.1 7.33-1.47 18.64-3.03 26.91-4.17l2.73-.38c14.38-2 29.67-9.21 29.67-18.62 0-16-20.51-18.39-32.74-18.39-13.87 0-23.64 3.57-27.53 10.05-3.49 6.46-3.73 7.97-4.62 13.6l-.62 4.43h-38.1l.68-5.61c1.35-11.14 3.41-19.03 6.48-24.83 10.54-20.39 31.77-30.75 63.08-30.75 26.11 0 44.63 8.23 53.26 15.94 5.31 4.6 9.1 9.84 11.89 16.46 5.84 12.36 6.32 20.63 6.32 29.4v86.43c0 8.07.78 14.97 2.31 20.5l1.76 6.35h-38.91l-.7-4.19c-.5-2.96-.67-19.75-.88-26.23-8.99 23.61-28.27 33.18-52.21 33.18zm50.53-93.72c-7.97 6.11-20.47 9.6-38.62 13.23-31.27 5.78-36.54 13.06-36.54 27.22 0 12.5 10.63 20.26 27.75 20.26 33.23 0 47.41-15.48 47.41-51.77v-8.94zm124.2-105.51C688.46 64.19 660 35.73 660 .62c0 35.11-28.46 63.57-63.57 63.57h0c35.11 0 63.57 28.46 63.57 63.57h0c0-35.11 28.46-63.57 63.57-63.57z"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/company/claude-builders-bellevue/" class="social-link" title="LinkedIn" target="_blank" rel="noopener">in</a>
+        </div>
+      </div>
+      <div class="footer-cta-area">
+        <a href="https://lu.ma/claudebuilders" class="btn-primary" target="_blank" rel="noopener">Find Us on Luma →</a>
+        <div class="footer-location">📍 Bellevue, WA · AI-Native · Community-First</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Claude Builders Bellevue. All rights reserved.</div>
+      <div class="footer-note">Not affiliated with Anthropic.</div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      var menu = document.getElementById('mobileMenu');
+      var btn = document.getElementById('hamburger');
+      menu.classList.toggle('open');
+      btn.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Consent checkboxes — mutually exclusive
+    var consentYes = document.querySelector('[name="consent_social"]');
+    var consentNo = document.querySelector('[name="consent_no_social"]');
+    if (consentYes && consentNo) {
+      consentYes.addEventListener('change', function() { if (this.checked) consentNo.checked = false; });
+      consentNo.addEventListener('change', function() { if (this.checked) consentYes.checked = false; });
+    }
+
+    // Handle form submission with success state
+    var form = document.getElementById('shipItForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var data = new FormData(form);
+      fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(function(res) {
+        if (res.ok) {
+          document.getElementById('formWrap').style.display = 'none';
+          document.getElementById('successMessage').classList.add('visible');
+          window.scrollTo({ top: document.querySelector('.form-section').offsetTop - 80, behavior: 'smooth' });
+        } else {
+          alert('Something went wrong — please try again or find an organizer.');
+        }
+      }).catch(function() {
+        alert('Something went wrong — please try again or find an organizer.');
+      });
+    });
+  </script>
+
+</body>
+</html>
