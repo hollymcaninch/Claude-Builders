@@ -1,0 +1,21 @@
+# Claude Builders Bellevue
+
+> A free, monthly in-person co-working and community meetup in Bellevue, Washington for people building with Claude and Claude Code — developers, designers, founders, students, and the AI-curious. All skill levels welcome. Independent community; not affiliated with Anthropic.
+
+## Key facts
+- When: once a month on a Saturday, 11 AM – 2 PM. Exact dates are posted on Luma.
+- Where: Capital One Café, 400 Bellevue Way NE, Bellevue, WA 98004 (Lincoln Square South, 1st floor). Free Wi-Fi and outlets.
+- Parking: Lincoln Square South garage; free on weekends.
+- Cost: free to attend. RSVP on Luma.
+- Format: relaxed drop-in co-working — bring a laptop, work on whatever you're building, meet other builders. No structured talks or pitches.
+- The Build Board: a live project showcase at each event where attendees submit what they built with Claude or Claude Code; gift cards in four categories. Submissions are open during live events only.
+- Founder: Holly McAninch.
+
+## Pages
+- [Home](https://claude-builders.vercel.app/): overview, member testimonials, videos, FAQ
+- [About](https://claude-builders.vercel.app/about): the community's story, who it's for, and the founder
+- [The Build Board](https://claude-builders.vercel.app/build-board): event project showcase and submission form
+
+## Links
+- RSVP and upcoming events: https://lu.ma/claudebuilders
+- LinkedIn: https://www.linkedin.com/company/claude-builders-bellevue/
