@@ -1,0 +1,6 @@
+# All crawlers welcome, including search engines and AI assistants
+# (Googlebot, Bingbot, ClaudeBot, GPTBot, PerplexityBot, etc.)
+User-agent: *
+Allow: /
+
+Sitemap: https://claude-builders.vercel.app/sitemap.xml
