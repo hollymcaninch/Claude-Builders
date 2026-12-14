@@ -303,6 +303,103 @@
       pointer-events: none;
     }
 
+    /* TESTIMONIAL MARQUEE */
+    .testimonials {
+      padding: 48px 0 56px;
+      background: var(--white);
+      border-top: 1px solid rgba(232, 101, 42, 0.1);
+      border-bottom: 1px solid rgba(232, 101, 42, 0.1);
+      overflow: hidden;
+    }
+
+    .testimonials-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 32px;
+    }
+    .testimonials-label span { color: var(--warm-gray); }
+
+    .marquee {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 24px;
+      width: max-content;
+      animation: marquee-scroll 45s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .t-card {
+      flex: 0 0 auto;
+      width: 380px;
+      background: var(--cream);
+      border: 1px solid rgba(232, 101, 42, 0.14);
+      border-radius: 20px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .t-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .t-name {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .t-meta {
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+      margin-top: 2px;
+    }
+
+    .t-stars {
+      color: var(--coral);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    .t-quote {
+      font-size: 0.925rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 768px) {
+      .testimonials { padding: 36px 0 44px; }
+      .t-card { width: 300px; padding: 22px 24px; }
+      .marquee-track { animation-duration: 35s; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    }
+
     .section-label {
       font-size: 0.75rem;
       font-weight: 600;
@@ -427,6 +524,130 @@
       top: 0; right: 0;
       width: 80px; height: 80px;
       background: radial-gradient(circle at top right, rgba(232,101,42,0.08), transparent);
+    }
+
+    /* WATCH */
+    .watch {
+      padding: 100px 48px;
+      background: var(--white);
+      border-top: 1px solid rgba(232, 101, 42, 0.1);
+    }
+    .watch-inner { max-width: 1100px; margin: 0 auto; }
+
+    .watch-head { margin-bottom: 56px; }
+    .watch-headline {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-top: 16px;
+    }
+    .watch-headline .coral { color: var(--coral); }
+
+    /* Featured promo */
+    .watch-featured {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 72px;
+    }
+    .featured-badge {
+      display: inline-block;
+      background: var(--coral);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .featured-title {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .featured-blurb {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      max-width: 480px;
+    }
+
+    .video-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--ink);
+      box-shadow: 0 20px 60px rgba(26, 18, 8, 0.18);
+      border: 1px solid rgba(232, 101, 42, 0.2);
+    }
+    .video-frame::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--coral);
+      z-index: 2;
+    }
+    .video-frame video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      background: var(--ink);
+    }
+
+    /* Interview grid */
+    .interviews-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 28px;
+    }
+    .interviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 300px));
+      gap: 40px;
+      justify-content: start;
+    }
+    .interview-card .video-frame { box-shadow: 0 12px 36px rgba(26, 18, 8, 0.12); }
+    .interview-name {
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-top: 16px;
+    }
+    .interview-role {
+      font-size: 0.825rem;
+      color: var(--warm-gray);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .watch { padding: 72px 24px; }
+      .watch-featured {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        margin-bottom: 56px;
+      }
+      .watch-featured .video-frame { max-width: 320px; margin: 0 auto; }
+      .interviews-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+        justify-items: center;
+      }
+      .interview-card { width: 100%; max-width: 300px; }
     }
 
     /* FAQ */
@@ -679,6 +900,7 @@
   <!-- MOBILE MENU OVERLAY -->
   <div class="mobile-menu" id="mobileMenu">
     <a href="about.html" onclick="closeMenu()">About</a>
+    <a href="#watch" onclick="closeMenu()">Watch</a>
     <a href="#faq" onclick="closeMenu()">FAQ</a>
     <a href="build-board.html" onclick="closeMenu()">The Build Board</a>
     <a href="https://lu.ma/claudebuilders" class="mobile-cta" target="_blank" rel="noopener">Find Us on Luma →</a>
@@ -724,6 +946,7 @@
     <a href="#" class="nav-logo">Claude <span>Builders</span> Bellevue</a>
     <ul class="nav-links">
       <li><a href="about.html">About</a></li>
+      <li><a href="#watch">Watch</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="build-board.html">The Build Board</a></li>
       <li><a href="https://lu.ma/claudebuilders" class="nav-cta">Find Us on Luma →</a></li>
@@ -771,6 +994,106 @@
     </div>
   </section>
 
+  <!-- TESTIMONIALS MARQUEE -->
+  <section class="testimonials">
+    <div class="testimonials-label">What Builders Are Saying <span>· via Luma</span></div>
+    <div class="marquee">
+      <div class="marquee-track">
+
+        <!-- Set 1 -->
+        <div class="t-card">
+          <div class="t-card-head">
+            <div>
+              <div class="t-name">Sath</div>
+              <div class="t-meta">5/5 · Attendee</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+          <div class="t-quote">"Thank you for organizing this Holly! It was great connecting with others who are also building. There was such optimism in the group today in spite of all the doom about AI that is out there."</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-card-head">
+            <div>
+              <div class="t-name">Praveen Venkatachalam</div>
+              <div class="t-meta">5/5 · Attendee</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+          <div class="t-quote">"It was a great event, got to meet some amazing people. Shout out to you Holly for organizing this event."</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-card-head">
+            <div>
+              <div class="t-name">Joe Ferrara</div>
+              <div class="t-meta">5/5 · Attendee</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+          <div class="t-quote">"Enjoyed the conversation and a chance to share experiences with agentic coding."</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-card-head">
+            <div>
+              <div class="t-name">Joe Ferrara</div>
+              <div class="t-meta">5/5 · Attendee</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+          <div class="t-quote">"Great having enough space for everyone."</div>
+        </div>
+
+        <!-- Set 2 (duplicate for seamless loop) -->
+        <div class="t-card">
+          <div class="t-card-head">
+            <div>
+              <div class="t-name">Sath</div>
+              <div class="t-meta">5/5 · Attendee</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+          <div class="t-quote">"Thank you for organizing this Holly! It was great connecting with others who are also building. There was such optimism in the group today in spite of all the doom about AI that is out there."</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-card-head">
+            <div>
+              <div class="t-name">Praveen Venkatachalam</div>
+              <div class="t-meta">5/5 · Attendee</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+          <div class="t-quote">"It was a great event, got to meet some amazing people. Shout out to you Holly for organizing this event."</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-card-head">
+            <div>
+              <div class="t-name">Joe Ferrara</div>
+              <div class="t-meta">5/5 · Attendee</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+          <div class="t-quote">"Enjoyed the conversation and a chance to share experiences with agentic coding."</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-card-head">
+            <div>
+              <div class="t-name">Joe Ferrara</div>
+              <div class="t-meta">5/5 · Attendee</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+          <div class="t-quote">"Great having enough space for everyone."</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="about-inner">
@@ -792,6 +1115,56 @@
           <span class="tag">Vibe coding</span>
           <span class="tag">Claude & Claude Code</span>
           <span class="tag">Open to all levels</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATCH -->
+  <section class="watch" id="watch">
+    <div class="watch-inner">
+      <div class="watch-head">
+        <div class="section-label">Watch</div>
+        <h2 class="watch-headline">See the community<br /><span class="coral">in action.</span></h2>
+      </div>
+
+      <!-- Featured promo -->
+      <div class="watch-featured">
+        <div>
+          <span class="featured-badge">✦ Featured</span>
+          <div class="featured-title">Claude Builders Bellevue — Official Promo</div>
+          <p class="featured-blurb">A look inside our monthly Saturday meetups — the people, the projects, and the energy that makes this community what it is. Press play and see for yourself.</p>
+        </div>
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" poster="videos/cbb-promo-poster.jpg">
+            <source src="videos/cbb-promo.mp4" type="video/mp4" />
+            Your browser doesn't support embedded video.
+          </video>
+        </div>
+      </div>
+
+      <!-- Builder interviews -->
+      <div class="interviews-label">Builder Interviews</div>
+      <div class="interviews-grid">
+        <div class="interview-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="videos/ian-poster.jpg">
+              <source src="videos/ian-interview.mp4" type="video/mp4" />
+              Your browser doesn't support embedded video.
+            </video>
+          </div>
+          <div class="interview-name">Ian Limasi</div>
+          <div class="interview-role">Builder · Claude Builders Bellevue</div>
+        </div>
+        <div class="interview-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="videos/priyanshi-poster.jpg">
+              <source src="videos/priyanshi-interview.mp4" type="video/mp4" />
+              Your browser doesn't support embedded video.
+            </video>
+          </div>
+          <div class="interview-name">Priyanshi Shah</div>
+          <div class="interview-role">Builder · Claude Builders Bellevue</div>
         </div>
       </div>
     </div>
